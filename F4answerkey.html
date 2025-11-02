@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F4 Answer Key Summary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --math-color: #3498db;
+            --grammar-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-color: #f8f9fa;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--dark-color), #1a2530);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .subjects-nav {
+            background-color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .subjects-nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+        
+        .subjects-nav li {
+            margin: 0 1rem;
+        }
+        
+        .subjects-nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .subjects-nav a:hover {
+            background-color: #eef2f7;
+        }
+        
+        .subjects-nav a.active {
+            background-color: var(--dark-color);
+            color: white;
+        }
+        
+        .main-content {
+            padding: 3rem 0;
+        }
+        
+        .subject-section {
+            margin-bottom: 3rem;
+            display: none;
+        }
+        
+        .subject-section.active {
+            display: block;
+        }
+        
+        .subject-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .subject-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .math .subject-icon {
+            background-color: var(--math-color);
+        }
+        
+        .grammar .subject-icon {
+            background-color: var(--grammar-color);
+        }
+        
+        .subject-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 4px solid;
+        }
+        
+        .math .resource-card {
+            border-top-color: var(--math-color);
+        }
+        
+        .grammar .resource-card {
+            border-top-color: var(--grammar-color);
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .resource-description {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .math .btn {
+            background-color: var(--math-color);
+            color: white;
+        }
+        
+        .math .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .grammar .btn {
+            background-color: var(--grammar-color);
+            color: white;
+        }
+        
+        .grammar .btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .subject-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .subject-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .subjects-nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .subjects-nav li {
+                margin: 0.5rem 0;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>F4 Answer Key Summary</h1>
+            <p>Your complete resource for F4 Mathematics and Grammar answer keys</p>
+        </div>
+    </header>
+    
+    <nav class="subjects-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="math">Mathematics</a></li>
+                <li><a href="#" class="nav-link" data-target="grammar">Grammar</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="main-content">
+        <div class="container">
+            <section id="math" class="subject-section math active">
+                <div class="subject-header">
+                    <div class="subject-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h2 class="subject-title">F4 Edexcel IAL Pure Mathematics 1</h2>
+                </div>
+                
+                <div class="resource-card">
+                    <h3 class="resource-title">Physics and Maths Tutor Solution Bank</h3>
+                    <p class="resource-description">
+                        Comprehensive solutions and revision resources for Edexcel IAL Pure Mathematics 1. Includes step-by-step answers for all textbook exercises, exam-style questions, and revision notes to help you master mathematical concepts.
+                    </p>
+                    <a href="https://www.physicsandmathstutor.com/maths-revision/solutionbanks/edexcel-ial-pure-mathematics-1/?fbclid=PAb21jcAN0Il9leHRuA2FlbQIxMAABpyRXWSQch6Qg_ObncXPYofx9aEvnE_EPZPw8PpF9rDmWJ4D5qkH9q_VPPMsW_aem__G4LeDeMXqKK4uhHb3R5FQ" 
+                       class="btn" target="_blank">Access Math Solution Bank</a>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Complete Solutions</h3>
+                        <p>Step-by-step answers for all textbook problems</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Monitor your improvement with practice exercises</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Exam Preparation</h3>
+                        <p>Practice with past papers and exam-style questions</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="grammar" class="subject-section grammar">
+                <div class="subject-header">
+                    <div class="subject-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h2 class="subject-title">F4 Focus on Grammar 4</h2>
+                </div>
+                
+                <div class="resource-card">
+                    <h3 class="resource-title">Focus on Grammar 4 Answer Key</h3>
+                    <p class="resource-description">
+                        Complete answer key for Focus on Grammar 4, providing solutions to all exercises and activities. This resource helps you check your understanding of English grammar concepts and improve your language skills through comprehensive practice.
+                    </p>
+                    <a href="https://docs.google.com/document/d/e/2PACX-1vRkImsOHav8Z9LIwgpzbB_yuJd846fkRJxvABZ6-OJq03bmHuXvih56laJKHrVUZJlWzqygoweeizuX/pub?fbclid=PAT01DUAN0ImhleHRuA2FlbQIxMAABpxKgTLFKjCCfgo3ruMAQ7wfqB2Z0JenP2_ZwIBMvpzUoPISrMTmJ7vXaOqr-_aem_JGjBaqzwgQEJ61iAcoMwHw" 
+                       class="btn" target="_blank">Access Grammar Answer Key</a>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>Grammar Rules</h3>
+                        <p>Clear explanations of English grammar concepts</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3>Practice Exercises</h3>
+                        <p>Reinforce learning with targeted practice</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Answer Verification</h3>
+                        <p>Check your answers and understand mistakes</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 F4 Answer Key Summary - Educational Resource Platform</p>
+            <p>Designed to help students excel in Mathematics and Grammar</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const subjectSections = document.querySelectorAll('.subject-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(item => item.classList.remove('active'));
+                    subjectSections.forEach(section => section.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show the corresponding section
+                    const target = this.getAttribute('data-target');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
